@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daybreak</title>
+<meta name="claude:search" content="A scroll-driven 3D world for a daily briefing on AI and GitHub. Scrolling flies the camera through six small scenes, one per idea, that you can run with buttons: model size against score, agents sharing one memory, a phone answering faster than the cloud, parallel coding agents, a web form turning into an API and speech as moving bars. It ends among floating sheets for today's white papers. Light, minimal, interactive. Sample content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--ink:#16181d;--mut:#5d6169;--acc:#c4321a;--accf:#ff4f2b;--cob:#2348d6;--line:#e3e4e7;--sans:"Schibsted Grotesk",system-ui,sans-serif;--serif:Newsreader,Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--sans);overflow-x:clip}
+p{margin:0}a{color:inherit}
+h1,h2{margin:0;line-height:1;letter-spacing:-.035em}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s}
+body.ready #gl{opacity:1}
+#labs{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lab{position:absolute;left:0;top:0;font:600 13px/1.2 var(--sans);background:rgba(255,255,255,.95);color:var(--ink);padding:4px 8px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(22,24,29,.14);opacity:0;will-change:transform,opacity}
+.lab.hot{color:var(--acc)}.lab.cob{color:var(--cob)}
+.lab.big{font:600 26px/1 var(--serif);padding:5px 10px}
+#glmsg{display:none}
+body.nogl #glmsg{display:block;position:fixed;top:40%;left:0;right:0;text-align:center;font:15px var(--sans);color:var(--mut);z-index:1}
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px) 0;pointer-events:none}
+.top b{font:800 20px var(--sans);letter-spacing:-.04em}
+.top b i{font-style:normal;color:var(--accf)}
+.top span{font:500 13px var(--sans);color:var(--mut)}
+/* rail */
+.rail{position:fixed;right:max(1.6vw,6px);top:50%;transform:translateY(-50%);z-index:4;display:grid}
+.rail a{display:grid;place-items:center;width:32px;height:40px;text-decoration:none;position:relative}
+.rail a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.25;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.rail a[aria-current=true]::before{opacity:1;background:var(--accf);height:22px;border-radius:4px}
+.rail a span{position:absolute;right:34px;white-space:nowrap;font:600 13px var(--sans);background:#fff;padding:3px 8px;border-radius:4px;opacity:0;transform:translateX(6px);transition:all .25s;pointer-events:none;box-shadow:0 1px 3px rgba(22,24,29,.14)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+@media(max-width:760px){.rail{top:28%}}
+/* chapters */
+main{position:relative;z-index:2}
+.ch{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:70px max(5vw,16px) 40px}
+.pan{width:min(430px,100%);background:#fff;padding:22px 22px 18px;border-radius:6px;box-shadow:0 1px 2px rgba(22,24,29,.06),0 12px 40px -12px rgba(22,24,29,.18)}
+.kick{font:700 13px var(--sans);color:var(--acc);display:flex;gap:10px;flex-wrap:wrap}
+.kick span{color:var(--mut);font-weight:500}
+.pan h2{font-size:clamp(25px,3vw,32px);font-weight:700;margin-top:10px;text-wrap:balance}
+.dek{font:italic 400 18px/1.4 var(--serif);color:var(--ink);margin-top:10px}
+.kfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.kf b{display:block;font:800 23px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kf span{display:block;font:13px/1.3 var(--sans);color:var(--mut);margin-top:5px}
+.kf.hi b{color:var(--acc)}
+.mine{margin-top:14px;font-size:15.5px}
+.found{margin-top:14px;font-size:15px;color:var(--mut)}.found b{color:var(--cob);font-weight:700}
+.mine b{color:var(--acc);font-weight:700}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px}
+.seg button,.b{font:600 14.5px var(--sans);min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.b{background:var(--bg)}
+.b.p{background:var(--accf);color:#16181d}
+.b:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.rng{display:flex;align-items:center;gap:12px;flex:1 1 240px;font:600 14px var(--sans)}
+.rng b{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}
+.rng input{flex:1;accent-color:var(--accf);min-height:44px}
+.out{font:15.5px/1.45 var(--serif);margin-top:10px;min-height:2.9em;color:var(--ink)}
+.json{margin:12px 0 0;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);padding:10px 12px;border-radius:4px;white-space:pre;overflow-x:auto}
+/* intro and finale */
+.intro{align-items:flex-start;padding-top:22vh}
+.intro .big{font:800 clamp(60px,15vw,168px)/.86 var(--sans);letter-spacing:-.06em}
+.intro .big i{font-style:normal;color:var(--accf)}
+.intro .sub{font:italic 400 clamp(20px,2.6vw,28px)/1.35 var(--serif);max-width:24ch;margin-top:22px}
+.intro .mock{font:13px var(--sans);color:var(--mut);margin-top:16px}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:600 14px var(--sans);text-decoration:none;min-height:44px}
+.cue i{width:1px;height:34px;background:var(--ink);transform-origin:top}
+@media(prefers-reduced-motion:no-preference){.cue i{animation:cue 1.8s cubic-bezier(.6,0,.2,1) infinite}@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}}
+.list{margin-top:12px}
+.list a{display:block;padding-block:12px;border-top:1px solid var(--line);text-decoration:none}
+.list a b{display:block;font:600 18px/1.25 var(--serif)}
+.list a small{display:block;font:700 13px var(--sans);color:var(--cob);margin-top:3px}
+.list a span{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}
+.list a:hover b{text-decoration:underline;text-decoration-color:var(--accf);text-underline-offset:3px}
+.end{font:13px var(--sans);color:var(--mut);margin-top:14px}
+@media(max-width:760px){
+  .ch:not(.intro){align-items:flex-end;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  .pan{padding:18px 16px 14px;max-height:58svh;overflow:auto}
+  .pan h2{font-size:23px}.dek{font-size:16.5px}.kf b{font-size:20px}
+  .intro{padding-top:16vh}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labs" aria-hidden="true"></div>
+<p id="glmsg"></p>
+<div class="top"><b>Daybreak<i>.</i></b><span id="date"></span></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<main id="main"></main>
+
+<script src="data.js"></script>
+<script>
+{
+  const E = window.ED, $ = id => document.getElementById(id);
+  const k = n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : String(n);
+  $('date').textContent = E.date;
+  const kfs = list => `<div class="kfs">${list.map(x => `<div class="kf${x.hi ? ' hi' : ''}"><b>${x.v}</b><span>${x.l}</span></div>`).join('')}</div>`;
+  const ch = (id, scene, inner) => `<section class="ch" id="${id}" data-scene="${scene}"><div class="pan" id="p-${id}">${inner}<div class="ctl"></div><p class="out" aria-live="polite"></p></div></section>`;
+  const chapters = [['start', 'Start']];
+  let html = `<section class="ch intro" id="start"><div><p class="big">Day<br>break<i>.</i></p><p class="sub">Three ideas from AI and three GitHub finds most people won't see. Each one is a small world you can play with.</p><p class="mock">Sample edition. The stories, repos and papers are made up to show the design.</p><a class="cue" href="#n-kestrel"><i></i>Scroll to fly in</a></div></section>`;
+  E.news.forEach(n => { chapters.push(['n-' + n.id, n.kicker]); html += ch('n-' + n.id, n.id, `<p class="kick">${n.kicker}<span>${n.src}, ${n.ago}</span></p><h2>${n.title}</h2><p class="dek">${n.dek}</p>${kfs(n.stat)}<p class="mine"><b>For you.</b> ${n.why}</p>`); });
+  E.repos.forEach(r => { const [o, nm] = r.name.split('/'); chapters.push(['r-' + r.id, nm]); html += ch('r-' + r.id, r.id, `<p class="kick">GitHub deep find<span>${o}/${nm}</span></p><h2>${nm}</h2><p class="dek">${r.line}</p>${kfs([{ v: k(r.stars), l: 'Stars, still early', hi: 1 }, { v: '+' + r.today, l: 'Stars today' }, { v: r.lang, l: 'Language' }])}<p class="found"><b>How I found it.</b> ${r.found} ${r.miss}</p><p class="mine"><b>For you.</b> ${r.why}</p>`); });
+  chapters.push(['papers', 'Papers']);
+  html += `<section class="ch" id="papers"><div class="pan"><p class="kick">Published today</p><h2>Papers worth an evening</h2><div class="list">${E.papers.map(p => `<a href="${E.paperLink}"><b>${p.t}</b><small>${p.src}</small><span>${p.line}</span></a>`).join('')}</div><p class="end">That's today. A fresh one is made each morning, or ask any time.</p></div></section>`;
+  $('main').innerHTML = html;
+  $('rail').innerHTML = chapters.map(([id, l]) => `<a href="#${id}" aria-label="${l}"><span>${l}</span></a>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="journey.js"></script>
+</body>
+</html>
