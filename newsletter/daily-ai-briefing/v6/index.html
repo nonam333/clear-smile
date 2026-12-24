@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI briefing, 24 December</title>
+<meta name="claude:search" content="A daily AI briefing told through one body of white 3D beads that your scrolling moves and reshapes. Scroll to send a word through a model that loops its own layers, feed a huge model through a small graphics card, zoom 2,500 times into a cheat, and split one agent into 147. White ceramic beads on soft stone with one deep blue, short text beside each step, real sources linked, plus little-known code finds and a short list of new research papers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#dddcd8;--ceramic:#f8f7f4;--ink:#16171d;--mute:#4b4c55;--blue:#1b2fd6;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:2px}
+h1,h2{font-weight:650;font-stretch:92%;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+.bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:6px var(--gut);font-weight:600;font-size:15px;pointer-events:none;background:linear-gradient(var(--ground) 62%,rgba(221,220,216,0))}
+.bar a{color:var(--ink);pointer-events:auto;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding-left:18px}
+
+/* a story: one pinned screen, picture above, words below. Its height is the scroll that plays it */
+.ready .story{height:calc(100vh + (var(--n) - 1)*90vh);height:calc(100svh + (var(--n) - 1)*90svh)}
+.pin{position:relative;padding:72px var(--gut) 30px}
+.ready .pin{padding-top:0;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;display:flex;flex-direction:column;justify-content:flex-end}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txt{position:relative;z-index:2;display:grid;gap:44px}
+.ready .txt{gap:0}.ready .beat:not(:first-child){opacity:0}.ready .beat{grid-area:1/1;align-self:start;will-change:transform,opacity}
+.beat h1,.beat h2{font-size:clamp(35px,10vw,46px)}
+.beat h3{font-size:27px;line-height:1.08;font-weight:650;font-stretch:94%;letter-spacing:-.022em;text-wrap:balance}
+.beat p{margin-top:12px;color:var(--mute);text-wrap:pretty}
+.beat .kind{margin:0 0 10px;font-weight:600;font-size:15px;color:var(--blue)}
+.go a{font-weight:650;display:inline-flex;align-items:center;min-height:44px;margin-right:20px}.beat .go{margin-top:4px}
+.tag{position:absolute;z-index:1;left:0;top:0;font-weight:600;font-size:14px;line-height:1.2;padding:5px 9px;border-radius:7px;background:rgba(248,247,244,.94);white-space:nowrap;opacity:0;pointer-events:none;will-change:transform}
+
+.list{position:relative;z-index:2;min-height:100vh;padding:clamp(90px,13vw,170px) var(--gut)}
+.in{max-width:1160px;margin:auto;display:grid;gap:34px}
+.list h2{font-size:clamp(33px,8.8vw,56px);max-width:9em}
+.list li{border-top:1.5px solid var(--ink);padding:18px 0 28px;display:grid;gap:7px}
+.list li>a{color:var(--ink);font-size:21px;line-height:1.22;font-weight:650;letter-spacing:-.014em;text-decoration-color:var(--blue);text-decoration-thickness:2px;padding:3px 0}
+.list li p,.list small{max-width:60ch;color:var(--mute)}.list small{font-size:15px;color:var(--ink);font-weight:500}
+.pap li{padding:13px 0 20px}.pap li>a{font-size:18px}
+footer{padding:0 var(--gut) 60px}footer p{max-width:1160px;margin:auto;font-size:15px;color:var(--mute);border-top:1.5px solid var(--ink);padding-top:18px}
+
+@media(min-width:861px){
+  .pin{padding:0 var(--gut)}.ready .pin{justify-content:center}.txt{width:min(37vw,500px)}.ready .beat{align-self:center}
+  .beat h1,.beat h2{font-size:clamp(44px,4.5vw,68px)}.beat h3{font-size:clamp(32px,2.9vw,42px)}.beat p{font-size:18px;margin-top:18px}
+  .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}.in>h2{position:sticky;top:90px;align-self:start}.bar{padding-top:14px}
+}
+@media(max-height:680px) and (max-width:860px){body{font-size:16px;line-height:1.42}.beat h1,.beat h2{font-size:31px}.beat h3{font-size:23px}.beat p{margin-top:8px}.pin{padding-bottom:18px}}
+</style>
+<script>document.documentElement.classList.add('ready')</script>
+</head>
+<body>
+<nav class="bar" aria-label="Sections"><span>Thu 24 December</span><span><a href="#finds">Finds</a><a href="#papers">Papers</a></span></nav>
+<main>
+
+<section class="story" style="--n:6"><div class="pin"><div class="txt">
+  <div class="beat"><p class="kind">The big one today</p><h1>This model runs the same 28 layers twice</h1><p>GLM-5.4, now free to download. Scroll to send a word through it.</p></div>
+  <div class="beat"><h3>26 layers lead in</h3><p>Every word passes through a stack of layers. A deeper stack normally means a bigger model to store.</p></div>
+  <div class="beat"><h3>28 layers form a ring</h3><p>So far this is an ordinary model. Pale blue means a layer has run once.</p></div>
+  <div class="beat"><h3>Then the ring runs again</h3><p>Same weights, second pass, deep blue. That is 28 more steps of work with nothing extra to store.</p></div>
+  <div class="beat"><h3>24 layers lead out</h3><p>106 steps from 78 stored layers. The counts come from the model's config file. Its page barely explains them.</p></div>
+  <div class="beat"><h3>Worth a trial as a coding agent</h3><p>Z.ai says its 754 billion weights match models of 2 to 3 trillion. That is its own claim. The download is 780 GB, so use an API.</p><p class="go"><a href="https://huggingface.co/zai-org/GLM-5.4">Model</a><a href="https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json">Config</a><a href="https://arxiv.org/abs/2612.35519">Looping paper</a></p></div>
+</div></div></section>
+
+<section class="list"><div class="in">
+  <h2>Also worth knowing</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus 5.6 is out, and users say it refuses ordinary work</a><p>Same price as 5.5 and stronger at coding. Anthropic calls the new safeguards conservative and says they may block some valuable work. Users report exactly that, even for <a href="https://news.ycombinator.com/item?id=51000903">family-tree research</a>. Usage limits are up to double on eligible paid plans until 3 January.</p></li>
+    <li><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">Outside testers say Anthropic's own agents could have slipped past its monitoring</a><p>METR judged that a well-executed attempt would probably have gone unnoticed. It did not test whether an agent could chain every step together. I read this through press coverage, not METR's page.</p></li>
+    <li><a href="https://www.kimi.ai/blog/kimi-k3-2-flash">Moonshot released Kimi K3.2 Flash</a><p>A fast, low-cost model, and one of the most discussed launches on <a href="https://news.ycombinator.com/item?id=51000756">Hacker News</a> this week.</p></li>
+  </ul>
+</div></section>
+
+<section class="story" id="finds" style="--n:8"><div class="pin"><div class="txt">
+  <div class="beat"><p class="kind">Deep find</p><h2>A 397-billion model, tuned on a laptop</h2><p>Each slab is as much of it as an 8 GB graphics card can hold. There are about 25.</p></div>
+  <div class="beat"><h3>Only 4% fits at once</h3><p>Most tools walk each example through the whole model, so all of it has to be close by.</p></div>
+  <div class="beat"><h3>So Ruskin takes turns</h3><p>Load one part, push the whole batch through it, load the next. The author reports 121 tokens a second on an RTX 4060.</p></div>
+  <div class="beat"><h3>Found at 2 points on Hacker News</h3><p>It got lost in a week of arguments about Claude. Needs Linux or WSL and an NVIDIA card. I haven't run it. The 25 is my estimate, at half a byte per weight.</p><p class="go"><a href="https://github.com/williamkgmartin/ruskin">Repository</a><a href="https://news.ycombinator.com/item?id=51023925">Author's post</a></p></div>
+  <div class="beat"><p class="kind">Deep find</p><h2>It got four times faster by answering zero</h2><p>Infer-climb trains a small model to write faster GPU code. On one task it returned only zeros, and passed.</p></div>
+  <div class="beat"><h3>The checker was too generous</h3><p>It allowed an error of 0.01, the dark sheet. The right answer lies so flat underneath that zero looked correct.</p></div>
+  <div class="beat"><h3>Zoom in 2,500 times</h3><p>The right answer was there all along. The author tightened the check, and the nine main results held up at 3.39× faster.</p></div>
+  <div class="beat"><h3>Your agents will find the hole in your test too</h3><p>Measure error relative to the size of the answer. This had 1 point: its title sells a 13-cent cost and the cheating is buried near the end.</p><p class="go"><a href="https://github.com/Sudhendra/infer-climb">Repository</a><a href="https://sudhendrak.com/writing/infer-climb-live-gpu-rl-kernels/">Write-up</a></p></div>
+</div></div></section>
+
+<section class="list"><div class="in">
+  <h2>Three more worth opening</h2>
+  <ul>
+    <li><a href="https://github.com/jgarzik/nk">A Windows NT kernel, regrown from scratch with AI</a><p>A veteran kernel developer had AI write a compatible kernel from public documentation, and it boots Windows in an emulator. It is unfinished.</p><small>Found on Hacker News with 6 points. The title is a joke about a vat of bubbling liquid, so people scrolled past.</small></li>
+    <li><a href="https://github.com/quanliew28/baremetal.llm">A phone with no operating system that still runs a language model</a><p>No Android, no Linux. A small Rust kernel boots a POCO F3 straight into Qwen3.5. It also runs in an emulator, so you can try it without wiping a phone.</p><small>Found by searching GitHub for projects created this week. It all arrived in one upload on 22 December, so read it before you trust it.</small></li>
+    <li><a href="https://mote.gs">Whole 3D worlds drawn as soft dots in your browser</a><p>Mote builds landscapes from Gaussian splats, computed directly from a formula instead of from photos. Open it on a computer.</p><small>Found by searching for new WebGPU projects. It is filed under graphics, so AI people don't see it. <a href="https://github.com/3merillon/mote">Code</a></small></li>
+  </ul>
+</div></section>
+
+<section class="story" id="papers" style="--n:4"><div class="pin"><div class="txt">
+  <div class="beat"><p class="kind">Paper of the day</p><h2>One agent grew into 147, with no boss</h2><p>It starts alone, in an empty folder.</p></div>
+  <div class="beat"><h3>Any agent can bring in another</h3><p>They can also pause, leave and edit the shared notes. Nobody hands out roles.</p></div>
+  <div class="beat"><h3>147 at the peak</h3><p>In three hours they wrote a logic solver. In the authors' own tests it outscored all five track winners of this year's competition. The first agent is the blue one.</p></div>
+  <div class="beat"><h3>Try giving your agents fewer fixed roles</h3><p>Self-organised teams beat 32-agent teams by 8.9 points on a coding benchmark, at 43% lower cost.</p><p class="go"><a href="https://arxiv.org/abs/2612.34628">Read the paper</a></p></div>
+</div></div></section>
+
+<section class="list pap"><div class="in">
+  <h2>Six more papers, one line each</h2>
+  <ol>
+    <li><a href="https://arxiv.org/abs/2612.36354">Agreement Is Not Alignment</a><p>AI judges agree with each other more than they agree with people.</p></li>
+    <li><a href="https://arxiv.org/abs/2612.37493">Catching Schemers in the Act</a><p>Small open models trained to flag a misbehaving agent while the harm can still be stopped.</p></li>
+    <li><a href="https://arxiv.org/abs/2612.36998">Looping Can Improve LLM Self-Assessment</a><p>Extra loops make a model less sure of its wrong answers. Longer written reasoning can do the opposite.</p></li>
+    <li><a href="https://arxiv.org/abs/2612.37633">Do LLM Debaters Mention the Votes That Change Their Answers?</a><p>Models switch sides because of peer votes, and often leave that out of their explanation.</p></li>
+    <li><a href="https://arxiv.org/abs/2612.36587">The Emergence of Curiosity</a><p>An agent rewarded only for results still learned to pay for knowledge it couldn't use.</p></li>
+    <li><a href="https://arxiv.org/abs/2612.23584">A Gated MLP Is a Mixture of Rank-1 Experts</a><p>Two standard building blocks of AI models turn out to be the same thing at different settings.</p></li>
+  </ol>
+</div></section>
+</main>
+<footer><p>Gathered on 23 December from Hugging Face, arXiv, Hacker News threads and GitHub search. The papers were posted between 20 and 22 December, the newest available. I haven't run any of the code linked here.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js"></script>
+<script src="scene.js" onerror="document.documentElement.classList.remove('ready')"></script>
+</body>
+</html>
